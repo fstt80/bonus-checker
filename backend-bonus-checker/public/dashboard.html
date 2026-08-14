@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLXTOTO BONUS CHECKER v4 — Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="title">
+            OLXTOTO BONUS CHECKER
+            <span>v4</span>
+            <span class="timer-badge" id="idleTimer">⏳ 10:00</span>
+            <button class="danger" onclick="clearAll()">🧹 CLEAR CACHE</button>
+            <button class="danger logout-btn" onclick="logout()">🚪 LOGOUT</button>
+        </div>
+
+        <!-- TAB SWITCH -->
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="excel" onclick="switchTab('excel')">📂 Upload Excel</button>
+        </div>
+
+        <!-- ==================== MODE EXCEL ==================== -->
+        <div id="excelMode" class="mode-excel active">
+            <div class="card">
+                <h3>📂 Upload History Koin</h3>
+                <input type="file" id="historyFile" accept=".xlsx,.xls,.csv" />
+                <div id="historyPreview" class="text-muted" style="margin-top:6px;"></div>
+            </div>
+            <div class="card">
+                <h3>📂 Upload Transaksi Lengkap</h3>
+                <input type="file" id="transaksiFile" accept=".xlsx,.xls,.csv" />
+                <div id="transaksiPreview" class="text-muted" style="margin-top:6px;"></div>
+            </div>
+            <div class="card">
+                <div class="flex-between">
+                    <h3>📋 Daftar Username</h3>
+                    <span id="userCountExcel" class="badge-count">0 user</span>
+                </div>
+                <textarea id="usernameInputExcel" placeholder="Paste username satu per baris&#10;userA&#10;userB&#10;userC"></textarea>
+                <div class="btn-group">
+                    <button onclick="parseUsernamesExcel()">🔍 Generate</button>
+                    <button class="btn-secondary" onclick="clearAllExcel()">✖ Clear</button>
+                    <div class="to-percent-group">
+                        <label for="toPercentExcel">Target TO (%):</label>
+                        <input type="number" id="toPercentExcel" value="50" min="1" max="100" step="1" />
+                        <span>%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== HASIL ==================== -->
+        <div class="card">
+            <div class="flex-between">
+                <h3>📊 Hasil Validasi Bonus (Hanya INVALID)</h3>
+                <span id="resultCount" class="badge-count">0 invalid</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Total Coin</th>
+                            <th>Turnover</th>
+                            <th>Target TO (n%)</th>
+                            <th>Selisih (TO - Target)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultBody">
+                        <tr><td colspan="7" style="text-align:center;color:#666;padding:40px 0;">Belum ada data</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-note">
+                * Hanya menampilkan yang <strong style="color:#ff6b6b;">INVALID</strong> (Selisih negatif).
+            </div>
+        </div>
+    </div>
+
+    <script src="/dashboard.js"></script>
+</body>
+</html>
